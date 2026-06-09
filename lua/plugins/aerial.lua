@@ -1,6 +1,6 @@
 return {
   "stevearc/aerial.nvim",
-  lazy = false,
+  cmd = { "AerialToggle", "AerialOpen", "AerialNavToggle" },
   opts = {
     highlight_on_hover = true,
     autojump = true,

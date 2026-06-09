@@ -28,6 +28,8 @@ nvim
 - Add plugins or keymaps in `lua/`
 
 ## Requirements
-- [Neovim](https://neovim.io) 0.8+
+- [Neovim](https://neovim.io) 0.12+ (required by refactoring.nvim)
 - Git
 - Zoxide
+- A Nerd Font
+- `ipython` (optional, for the Python REPL)
