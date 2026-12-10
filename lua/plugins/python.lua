@@ -1,6 +1,6 @@
 -- Python LSP tuning for large, dynamic, Docker/PDM-based repos:
 --   * Auto-detects local .venv / venv / PDM interpreter (including git worktrees' main repo)
---   * Resolves local sibling packages (e.g. ../python-flask-armrest) and PEP 582 __pypackages__
+--   * Resolves local sibling packages and PEP 582 __pypackages__
 --     via python.analysis.extraPaths so autocomplete & go-to-definition work even without
 --     re-installing locally or when running inside Docker
 --   * Keeps Pyright fast and quiet (basic type checking, openFilesOnly, Ruff owns imports)
@@ -98,7 +98,7 @@ local function find_python(root_dir)
 end
 
 ---Discover extraPaths from PDM __pypackages__, local path deps, and sibling repos
----referenced in pyproject.toml (e.g. ../python-flask-armrest).
+---referenced in pyproject.toml
 ---@param root_dir string
 ---@return string[]
 local function find_extra_paths(root_dir)
