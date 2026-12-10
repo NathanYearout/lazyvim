@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Fetch a random Bible verse from the RSV2CE via bolls.life API
 
 CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/nvim-bible"
 BOOKS_CACHE="$CACHE_DIR/rsv2ce-books.json"
@@ -7,7 +6,7 @@ mkdir -p "$CACHE_DIR"
 
 # Cache the book list for 30 days
 if [ ! -f "$BOOKS_CACHE" ] || [ "$(find "$BOOKS_CACHE" -mtime +30 2>/dev/null)" ]; then
-  curl -s 'https://bolls.life/get-books/RSV2CE/' > "$BOOKS_CACHE" 2>/dev/null
+  curl -s 'https://bolls.life/get-books/RSV2CE/' >"$BOOKS_CACHE" 2>/dev/null
 fi
 
 VERSE_JSON=$(curl -s 'https://bolls.life/get-random-verse/RSV2CE/' 2>/dev/null)
@@ -18,7 +17,7 @@ if [ -z "$VERSE_JSON" ]; then
 fi
 
 python3 -c "
-import json, textwrap, sys
+import json, textwrap, os
 
 verse = json.loads('''$VERSE_JSON''')
 try:
@@ -31,9 +30,18 @@ book_name = books.get(verse['book'], f'Book {verse[\"book\"]}')
 ref = f'{book_name} {verse[\"chapter\"]}:{verse[\"verse\"]}'
 text = verse['text'].strip()
 
-# Wrap to 60 chars for a nice dashboard look
-wrapped = textwrap.fill(text, width=60)
-print(wrapped)
+# Account for dashboard indent (8) when calculating available width
+indent = 8
+try:
+    cols = os.get_terminal_size().columns
+except OSError:
+    cols = 50
+usable = cols - indent
+wrap_width = max(usable, 30)
+
+wrapped = textwrap.fill(text, width=wrap_width)
+for line in wrapped.splitlines():
+    print(line.center(usable))
 print()
-print(f'  — {ref} (RSV2CE)')
+print(f'— {ref} (RSV2CE)'.center(usable))
 "
