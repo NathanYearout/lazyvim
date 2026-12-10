@@ -9,21 +9,23 @@ return {
     opts = {
       dashboard = {
         preset = {
-          header = [[
-               *
-              / \
-             / o \
-            /_   _\
-             /  *\
-            / o   \
-           /_  *  _\
-            / *  o\
-           /  o  * \
-          / o   *   \
-         /___________\
-              | |
-         [=]  |_|  [=]
-    *  Merry Christmas!  *]],
+          header = table.concat({
+            "*",
+            "/ \\",
+            "/ o \\",
+            "/_   _\\",
+            "/  *\\",
+            "/ o   \\",
+            "/_  *  _\\",
+            "/ *  o\\",
+            "/  o  * \\",
+            "/ o   *   \\",
+            "/___________\\",
+            "| |",
+            "[=]  |_|  [=]",
+            "",
+            "*  Merry Christmas  *",
+          }, "\n"),
         },
         formats = {
           key = function(item)
