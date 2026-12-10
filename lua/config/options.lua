@@ -4,3 +4,9 @@
 
 -- Extra breathing room above/below the cursor (LazyVim default is 4)
 vim.opt.scrolloff = 8
+
+-- Don't auto-reformat whole legacy files on save (<leader>cf formats on demand, <leader>uf toggles)
+vim.g.autoformat = false
+
+-- Prevent ~/.local/state/nvim/lsp.log from growing unboundedly
+vim.lsp.log.set_level("error")
